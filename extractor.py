@@ -44,15 +44,15 @@ class RequirementsExtractor:
         ],
     }
 
-    def __init__(self, model_name: str = "google/gemma-3-1b-it"):
-        """Initialize the LLM pipeline"""
-        self.model_name = model_name
-        self.pipe = pipeline(
-            "text-generation",
-            model=model_name,
-            device="cpu",
-            dtype=torch.bfloat16
-        )
+    def __init__(self, load_model=True):
+        self.pipe = None
+
+        if load_model:
+            from transformers import pipeline
+            self.pipe = pipeline(
+                "text-generation",
+                model="google/gemma-3-1b-it"
+            )
 
     def validate_and_load_pdfs(self, pdf1_path: str, pdf2_path: str) -> Dict[str, str]:
         """

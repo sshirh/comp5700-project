@@ -18,7 +18,7 @@ class TestTask1Extractor:
     @pytest.fixture
     def extractor(self):
         """Create extractor instance"""
-        return RequirementsExtractor()
+        return RequirementsExtractor(load_model=False)
 
     @pytest.fixture
     def sample_pdfs(self):
@@ -68,7 +68,7 @@ class TestTask1Extractor:
 
         assert isinstance(prompt, str)
         assert len(prompt) > 0
-        assert 'step' in prompt.lower()
+        assert 'identify the major security domains' in prompt.lower()
 
     def test_extract_kdes_with_llm(self, extractor):
         """Test KDE extraction with LLM"""
